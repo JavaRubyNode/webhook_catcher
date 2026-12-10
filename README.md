@@ -84,6 +84,19 @@ Sidekiq Web UI (development only): http://localhost:3000/sidekiq
 bundle exec rspec
 ```
 
+SimpleCov enforces **100% line and branch coverage** on Ruby domain code (`app/models`, `controllers`, `services`, `jobs`, `helpers`, `mailers`). The suite fails locally and in CI if coverage drops.
+
+Open the HTML report after a run:
+
+```bash
+open coverage/index.html   # or: xdg-open coverage/index.html
+```
+
+Notes:
+- Stimulus controllers are covered by **system specs** (Capybara + headless Chrome), not by SimpleCov (which measures Ruby only).
+- `rack-attack` is exercised via tagged request specs (429 + `Retry-After`).
+
+
 ## Key endpoints
 
 | Method | Path | Purpose |

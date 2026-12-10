@@ -28,4 +28,37 @@ RSpec.describe "Hooks ingest", type: :request do
 
     expect(response).to have_http_status(:accepted)
   end
+
+  it "filters hop-by-hop and cookie headers while keeping content metadata" do
+    perform_enqueued_jobs do
+      post hook_path(endpoint.token),
+           params: "{}",
+           headers: {
+             "CONTENT_TYPE" => "application/json",
+             "CONTENT_LENGTH" => "2",
+             "HTTP_COOKIE" => "session=secret",
+             "HTTP_CONNECTION" => "keep-alive",
+             "HTTP_X_CUSTOM_HOOK" => "demo"
+           }
+    end
+
+    expect(response).to have_http_status(:accepted)
+    stored = WebhookRequest.order(:id).last
+    expect(stored.headers).to include(
+      "Content-Type" => "application/json",
+      "X-Custom-Hook" => "demo"
+    )
+    expect(stored.headers.keys).not_to include("Cookie")
+    expect(stored.headers.keys).not_to include("Connection")
+  end
+
+  it "accepts put patch delete and get" do
+    %i[put patch delete get].each do |http_verb|
+      expect {
+        public_send(http_verb, hook_path(endpoint.token), params: "{}", headers: { "CONTENT_TYPE" => "application/json" })
+      }.to have_enqueued_job(ProcessWebhookJob)
+
+      expect(response).to have_http_status(:accepted)
+    end
+  end
 end

@@ -32,8 +32,10 @@ export default class extends Controller {
     if (value && typeof value === "object") {
       const keys = Object.keys(value)
       if (depth >= 1) return `{… ${keys.length} keys}`
+
       const preview = keys.slice(0, 6).map((key) => {
-        return `  "${key}": ${this.collapse(value[key], depth + 1)}`
+        const collapsedValue = this.collapse(value[key], depth + 1)
+        return `  "${key}": ${collapsedValue}`
       })
       const more = keys.length > 6 ? `\n  … +${keys.length - 6} more` : ""
       return `{\n${preview.join(",\n")}${more}\n}`
