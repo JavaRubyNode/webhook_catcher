@@ -1,0 +1,41 @@
+# Ignore bundler and deps
+/.bundle
+/vendor/bundle
+
+# Ignore all environment files except examples
+/.env
+/.env.*
+!/.env.example
+
+# Ignore keys and credentials
+/config/master.key
+/config/credentials/*.key
+
+# Ignore logs, tempfiles, storage
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# Ignore built assets
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/assets
+
+# Ignore node
+/node_modules
+/yarn-error.log
+
+# Ignore IDE / OS
+.DS_Store
+/.idea
+/*.swp
+
+# Ignore coverage / byebug
+/coverage
+.byebug_history
+.rspec_status

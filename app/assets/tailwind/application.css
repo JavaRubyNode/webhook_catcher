@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes flash-in {
+  0% { background-color: rgb(34 211 238 / 0.2); }
+  100% { background-color: transparent; }
+}
+
+.flash-new {
+  animation: flash-in 1.6s ease-out;
+}
