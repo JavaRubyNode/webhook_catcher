@@ -1,0 +1,54 @@
+<% content_for :title, "Inspector · #{@endpoint.token}" %>
+<% hook_url = "#{request.base_url}#{@endpoint.hook_path}" %>
+
+<%= turbo_stream_from @endpoint.turbo_stream_name %>
+
+<div class="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-6 sm:px-6">
+  <header class="mb-6 flex flex-col gap-4 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+      <a href="<%= root_path %>" class="font-mono text-xs tracking-[0.2em] text-cyan-300/80 uppercase hover:text-cyan-200">WebhookCatcher</a>
+      <h1 class="mt-2 text-2xl font-semibold text-white">Endpoint inspector</h1>
+      <p class="mt-1 font-mono text-xs text-slate-400">token: <%= @endpoint.token %></p>
+    </div>
+
+    <div class="w-full max-w-2xl" data-controller="clipboard">
+      <label class="mb-1 block text-xs font-medium tracking-wide text-slate-400 uppercase">Your webhook URL</label>
+      <div class="flex gap-2">
+        <input data-clipboard-target="source"
+               type="text"
+               readonly
+               value="<%= hook_url %>"
+               class="w-full rounded-md border border-white/10 bg-slate-950/70 px-3 py-2 font-mono text-sm text-cyan-100">
+        <button type="button"
+                data-action="clipboard#copy"
+                class="shrink-0 rounded-md border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-400/20">
+          Copy
+        </button>
+      </div>
+      <p data-clipboard-target="feedback" class="mt-1 h-4 text-xs text-emerald-300"></p>
+    </div>
+  </header>
+
+  <div class="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+    <section class="flex min-h-[28rem] flex-col overflow-hidden rounded-xl border border-white/10 bg-slate-950/50">
+      <div class="border-b border-white/10 px-4 py-3">
+        <h2 class="text-sm font-semibold tracking-wide text-slate-200 uppercase">Incoming requests</h2>
+      </div>
+      <div id="webhook_requests" class="flex-1 overflow-y-auto">
+        <% if @webhook_requests.any? %>
+          <%= render partial: "webhook_requests/request_row", collection: @webhook_requests, as: :webhook_request, locals: { endpoint: @endpoint } %>
+        <% else %>
+          <p id="empty_requests" class="px-4 py-8 text-sm text-slate-400">Waiting for the first webhook…</p>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="min-h-[28rem] overflow-hidden rounded-xl border border-white/10 bg-slate-950/50">
+      <%= turbo_frame_tag "request_details", class: "block h-full" do %>
+        <div class="flex h-full items-center justify-center px-6 py-16 text-center text-sm text-slate-400">
+          Select a request to inspect headers and payload.
+        </div>
+      <% end %>
+    </section>
+  </div>
+</div>

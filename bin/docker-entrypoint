@@ -1,0 +1,13 @@
+#!/bin/bash -e
+
+# Prepare DB when launching the Rails server (web) or explicitly requested.
+if [ "${1}" == "./bin/thrust" ] || [ "${1}" == "./bin/rails" ] || [ "${RUN_DB_PREPARE}" == "1" ]; then
+  if [ "${SKIP_DB_PREPARE}" != "1" ]; then
+    ./bin/rails db:prepare
+    if [ "${SEED_ON_BOOT}" == "1" ]; then
+      ./bin/rails db:seed
+    fi
+  fi
+fi
+
+exec "${@}"

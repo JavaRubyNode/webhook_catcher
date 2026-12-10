@@ -1,0 +1,16 @@
+<%= link_to endpoint_webhook_request_path(endpoint.token, webhook_request),
+            data: { turbo_frame: "request_details" },
+            class: "flash-new block border-b border-white/5 px-4 py-3 transition hover:bg-white/5",
+            id: dom_id(webhook_request) do %>
+  <div class="flex items-center justify-between gap-3">
+    <span class="rounded bg-cyan-400/15 px-2 py-0.5 font-mono text-xs font-medium text-cyan-200"><%= webhook_request.http_method %></span>
+    <time class="font-mono text-xs text-slate-500" datetime="<%= webhook_request.created_at.iso8601 %>">
+      <%= webhook_request.created_at.strftime("%H:%M:%S") %>
+    </time>
+  </div>
+  <p class="mt-1 truncate font-mono text-xs text-slate-400">
+    <%= webhook_request.source_ip.presence || "unknown ip" %>
+    ·
+    <%= webhook_request.content_type.presence || "no content-type" %>
+  </p>
+<% end %>

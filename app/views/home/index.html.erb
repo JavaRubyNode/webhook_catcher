@@ -1,0 +1,20 @@
+<% content_for :title, "WebhookCatcher — Real-time webhook inspector" %>
+
+<section class="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-16">
+  <p class="mb-4 font-mono text-sm tracking-[0.2em] text-cyan-300/80 uppercase">WebhookCatcher</p>
+  <h1 class="max-w-3xl text-5xl font-bold tracking-tight text-white sm:text-6xl">
+    Catch webhooks.<br>
+    <span class="text-cyan-300">Inspect them live.</span>
+  </h1>
+  <p class="mt-6 max-w-xl text-lg text-slate-300">
+    Generate a unique endpoint, point any provider at it, and watch payloads land in real time — powered by Rails, Sidekiq, and Hotwire.
+  </p>
+
+  <div class="mt-10 flex flex-wrap items-center gap-4">
+    <%= button_to "Generate endpoint",
+                  endpoints_path,
+                  method: :post,
+                  class: "inline-flex items-center rounded-md bg-cyan-400 px-6 py-3 text-base font-semibold text-slate-950 transition hover:bg-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200" %>
+    <span class="font-mono text-sm text-slate-400">POST /hooks/:token → 202 Accepted</span>
+  </div>
+</section>
